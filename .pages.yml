@@ -150,7 +150,7 @@ content:
               - { name: label, label: Etichetta, type: string }
               - { name: href, label: Link, type: string }
               - { name: badge, label: "Badge (es. Il più richiesto)", type: string, description: "Facoltativo: brevissimo" }
-              - { name: desc, label: Descrizione di una riga, type: string, description: "Una riga: nel menu a tendina da computer, sotto le schede di «Provate anche», nelle «Esperienze consigliate» del blog e nella pagina 404. Se vuota: nel menu e nella 404 c'è solo il nome; in «Provate anche» si usa la descrizione di Home › Attività; nelle «Esperienze consigliate» la scheda resta senza riga" }
+              - { name: desc, label: Descrizione di una riga, type: string, description: "Una riga: sotto il nome nel menu a tendina da computer e nel menu del telefono, sotto le schede di «Provate anche», nelle «Esperienze consigliate» del blog e nella pagina 404. Se vuota: nel menu e nella 404 c'è solo il nome; in «Provate anche» si usa la descrizione di Home › Attività; nelle «Esperienze consigliate» la scheda resta senza riga" }
       - name: cta
         label: Bottone Prenota del menu
         type: object

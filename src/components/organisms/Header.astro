@@ -19,6 +19,8 @@ const isActive = (href?: string): boolean =>
 const isItemActive = (it: NavItem): boolean =>
   it.children?.length ? it.children.some((c) => isActive(c.href)) : isActive(it.href);
 const ddId = (i: number) => `nav-dd-${i}`;
+// The mobile menu opens with every group closed, except the one holding the current page.
+const openGroup = items.findIndex((it) => it.children?.length && isItemActive(it));
 // A dropdown in the right half of the pill opens leftwards, so its panel stays inside the viewport
 // wherever the client moves it.
 const ddAtEnd = (i: number) => i >= items.length / 2;
@@ -200,42 +202,50 @@ const navIdleClass = 'text-muted hover:bg-foreground/5 hover:text-accent';
       </button>
     </div>
 
-    <div class="shell my-auto flex flex-col items-center gap-1 py-4">
-      {
-        items.map((it, i) =>
-          it.children?.length ? (
-            <div class="mm-group" role="group" aria-labelledby={`mm-group-${i}`}>
-              <p id={`mm-group-${i}`} class="mm-group__label">{it.label}</p>
-              <ul class="mm-group__grid">
-                {it.children.map((c) => (
-                  <li>
-                    <a href={c.href} class="mm-group__link" aria-current={isActive(c.href) ? 'page' : undefined}>
-                      <span class="mm-group__name">{c.label}</span>
-                      {c.badge && <Badge>{c.badge}</Badge>}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <a
-              href={it.href}
-              aria-current={isActive(it.href) ? 'page' : undefined}
-              class:list={[
-                'flex items-center gap-2.5 py-3 font-display text-2xl uppercase tracking-wide transition-colors',
-                isActive(it.href) ? 'text-accent' : 'text-foreground hover:text-accent',
-              ]}
-            >
-              {it.label}
-              {isActive(it.href) && <Icon name="award" size={20} />}
-            </a>
-          )
-        )
-      }
+    {/* One column of rows, left-aligned for scanning: an arrow leads to a page, a chevron opens a
+        group, whose pages hang under it as cards on a cyan rule, each with its line. One group open at
+        a time (DES-11), closed at first except the current page's. Prenota stays at hand at the bottom. */}
+    <div class="mm-body shell">
+      <ul class="mm-list">
+        {items.map((it, i) => (
+          <li class="mm-item">
+            {it.children?.length ? (
+              <details class="mm-group" name="mm" open={i === openGroup}>
+                <summary class="mm-row">
+                  <span class="mm-row__label">{it.label}</span>
+                  <span class="mm-row__count" aria-hidden="true">{it.children.length}</span>
+                  <Icon name="chevronDown" size={22} />
+                </summary>
+                <ul class="mm-sub">
+                  {it.children.map((c) => (
+                    <li>
+                      <a href={c.href} class="mm-sub__link" aria-current={isActive(c.href) ? 'page' : undefined}>
+                        <span class="mm-sub__text">
+                          <span class="mm-sub__title">
+                            <span class="mm-sub__name">{c.label}</span>
+                            {c.badge && <Badge>{c.badge}</Badge>}
+                          </span>
+                          {c.desc && <span class="mm-sub__desc">{c.desc}</span>}
+                        </span>
+                        <Icon name="arrowRight" size={18} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a href={it.href} class="mm-row" aria-current={isActive(it.href) ? 'page' : undefined}>
+                <span class="mm-row__label">{it.label}</span>
+                <Icon name="arrowRight" size={22} />
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
 
     {showCta && (
-      <div class="shell pb-10">
+      <div class="mm-cta">
         <a
           href={cta.href}
           class="block rounded-md bg-accent px-5 py-3.5 text-center font-display text-base font-semibold uppercase tracking-wide text-on-accent transition-colors hover:bg-accent-hover"
@@ -404,51 +414,129 @@ const navIdleClass = 'text-muted hover:bg-foreground/5 hover:text-accent';
     [data-nav-compact] #menu-toggle { display: inline-flex; }
   }
 
-  /* Mobile menu: the activities as a compact 2×2 group, so the list stays short on small phones. */
-  .mm-group { width: 100%; max-width: 26rem; margin: 0.5rem 0 0.75rem; }
-  .mm-group__label {
-    margin: 0 0 0.6rem;
-    text-align: center;
+  /* Mobile menu (phones, and desktop while compact): big rows on hairlines; a group's pages are
+     raised cards on a cyan rule, with their line (the desktop dropdown's descriptions). On wide
+     screens the column keeps a phone's measure, centred. */
+  .mm-body {
+    flex: 1;
+    width: 100%;
+    padding-block: 0.25rem 1.5rem;
+  }
+  .mm-list {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  }
+  .mm-item { border-bottom: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent); }
+  .mm-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4rem;
+    padding: 0.5rem 0.25rem;
     font-family: var(--font-display);
-    font-size: 0.8rem;
-    letter-spacing: 0.24em;
+    font-size: 1.55rem;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
     text-transform: uppercase;
+    color: var(--color-foreground);
+    text-decoration: none;
+    list-style: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+  .mm-row::-webkit-details-marker { display: none; }
+  .mm-row__label { flex: 1; min-width: 0; }
+  .mm-row > svg {
+    flex: none;
+    color: var(--color-muted);
+    transition:
+      rotate var(--duration-base) var(--ease-out-expo),
+      translate var(--duration-fast) var(--ease-out-expo),
+      color var(--duration-fast) var(--ease-out-expo);
+  }
+  .mm-row:hover,
+  .mm-row:hover > svg { color: var(--color-accent); }
+  a.mm-row:hover > svg { translate: 3px 0; }
+  .mm-row:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+  /* How many pages a closed group holds: a hint that it opens. */
+  .mm-row__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
     color: var(--color-muted);
   }
-  .mm-group__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-  .mm-group__grid > li { display: flex; }
-  /* An odd last card takes the whole row instead of leaving a hole beside it. */
-  .mm-group__grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .mm-group__link {
+  .mm-group[open] > .mm-row > svg { rotate: 180deg; color: var(--color-accent); }
+  .mm-group[open] .mm-row__count { display: none; }
+  .mm-row[aria-current='page'],
+  .mm-row[aria-current='page'] > svg { color: var(--color-accent); }
+
+  .mm-sub {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1rem 0.3rem;
+    padding: 0 0 0 0.75rem;
+    list-style: none;
+    border-left: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+  .mm-sub__link {
     display: flex;
-    flex: 1;
-    min-height: 4.25rem;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.35rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent);
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.8rem 0.85rem 0.8rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 9%, transparent);
     border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--color-foreground) 3%, transparent);
+    background: var(--color-surface);
+    color: var(--color-foreground);
     text-decoration: none;
     transition:
       border-color var(--duration-fast) var(--ease-out-expo),
       background-color var(--duration-fast) var(--ease-out-expo);
   }
-  .mm-group__link:hover {
+  .mm-sub__link:hover {
     border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-    background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+    background: var(--color-surface-2);
   }
-  .mm-group__name {
+  .mm-sub__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .mm-sub__text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 0.2rem; }
+  .mm-sub__title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; }
+  .mm-sub__name {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     letter-spacing: 0.03em;
+    line-height: 1.2;
     text-transform: uppercase;
-    color: var(--color-foreground);
   }
-  .mm-group__link[aria-current='page'] { border-color: var(--color-accent); }
-  .mm-group__link[aria-current='page'] .mm-group__name { color: var(--color-accent); }
+  .mm-sub__desc { font-size: 0.875rem; line-height: 1.35; color: var(--color-muted); text-wrap: pretty; }
+  .mm-sub__link > svg {
+    flex: none;
+    color: var(--color-muted);
+    transition:
+      translate var(--duration-fast) var(--ease-out-expo),
+      color var(--duration-fast) var(--ease-out-expo);
+  }
+  .mm-sub__link:hover > svg { translate: 3px 0; color: var(--color-accent); }
+  .mm-sub__link[aria-current='page'] { border-color: var(--color-accent); }
+  .mm-sub__link[aria-current='page'] .mm-sub__name { color: var(--color-accent); }
+
+  /* Prenota at the bottom of the screen, over the end of the list as it scrolls. */
+  .mm-cta {
+    position: sticky;
+    bottom: 0;
+    padding: 1.5rem var(--shell-gutter) calc(1rem + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, transparent, var(--color-background) 40%);
+  }
+  .mm-cta > a { max-width: 36rem; margin-inline: auto; }
 </style>
 
 <script>
@@ -519,6 +607,16 @@ const navIdleClass = 'text-muted hover:bg-foreground/5 hover:text-accent';
     };
     desktop.addEventListener('change', syncMenu);
     header.addEventListener('navfit', syncMenu);
+
+    // One group open at a time: the shared `name` does it natively; older engines ignore it.
+    if (!('name' in HTMLDetailsElement.prototype)) {
+      const groups = [...menu.querySelectorAll<HTMLDetailsElement>('.mm-group')];
+      for (const g of groups) {
+        g.addEventListener('toggle', () => {
+          if (g.open) for (const other of groups) if (other !== g) other.open = false;
+        });
+      }
+    }
   }
 
   // Desktop dropdowns: click, hover (pointer devices only, with open/close delays) and keyboard.
