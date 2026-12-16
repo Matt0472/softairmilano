@@ -24,6 +24,9 @@ const blog = defineCollection({
     title: z.string(),
     // «Indirizzo dell'articolo»: read by the loader's generateId above.
     slug: optionalText,
+    // «Parola chiave principale»: the search the article is written for. Not shown on the site; a guide
+    // for the writer (the CMS tells where to use it).
+    keyword: optionalText,
     // The summary under the title in the list, and the meta description.
     description: z.string(),
     date: z.coerce.date(),

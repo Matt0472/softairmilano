@@ -178,7 +178,7 @@ content:
           - { name: image, label: "Immagine (desktop, 16:9)", type: image, required: true }
           - { name: imageMobile, label: "Immagine (telefono e tablet in verticale, 9:16)", type: image, description: "Verticale, con il soggetto nel terzo alto: la metà bassa ospita i testi. Se vuota, si usa l'immagine per computer" }
           - { name: imageAlt, label: "Testo alternativo immagine (accessibilità/SEO)", type: string }
-          - { name: eyebrow, label: "Sopratitolo (fa parte del titolo H1)", type: string, options: { maxlength: 30 }, description: "Riga piccola sopra la frase grande. Google e gli assistenti AI la leggono come inizio del titolo principale: tienici \"softair\" e \"Milano\", es. «Softair indoor a Milano». Se vuota, il titolo è solo la frase grande" }
+          - { name: eyebrow, label: "Sopratitolo (fa parte del titolo H1) · max 30 caratteri", type: string, options: { maxlength: 30 }, description: "Riga piccola sopra la frase grande. Google e gli assistenti AI la leggono come inizio del titolo principale: tienici \"softair\" e \"Milano\", es. «Softair indoor a Milano». Se vuota, il titolo è solo la frase grande" }
           - { name: title, label: "Titolo principale (H1): la frase grande", type: string, required: true }
           - { name: subtitle, label: Sottotitolo, type: text }
           - name: ctaPrimary
@@ -195,7 +195,7 @@ content:
             fields:
               - { name: label, label: Testo, type: string }
               - { name: href, label: Link, type: string, description: "Es. #arena: porta alla sezione «L'arena» di questa pagina" }
-          - { name: hudTag, label: "Scritta tattica sulla foto (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in basso a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «IND · 1.500 M² · CQB». Solo numeri già scritti nella pagina. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica sulla foto (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in basso a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «IND · 1.500 M² · CQB». Solo numeri già scritti nella pagina. Se vuota non compare" }
           - { name: showRating, label: "Mostra il voto Google sotto i bottoni", type: boolean, description: "Stelle, voto e numero di recensioni vengono da «Recensioni» → «Valutazione complessiva» e si cambiano lì. Sui telefoni in orizzontale non compare, per lasciare in vista «Prenota»" }
       - name: video
         label: "Dentro l'azione (video sotto l'hero)"
@@ -209,7 +209,7 @@ content:
           - { name: poster, label: "Immagine poster (computer e tablet)", type: image, description: "Un fotogramma del video orizzontale, nello stesso formato: si vede finché il video non parte. Se vuota, al suo posto c'è un riquadro scuro" }
           - { name: videoAlt, label: "Descrizione del video (accessibilità)", type: string, description: "Cosa si vede nel video, in una frase: la legge chi usa un lettore di schermo. Se vuota, si usa il titolo della sezione" }
           - { name: posterMobile, label: "Immagine poster (telefono in verticale)", type: image, description: "Un fotogramma del video verticale, 4:5. Serve solo se c'è il video per telefono; se vuota, si usa il poster orizzontale" }
-          - { name: youtubeLabel, label: "Testo del pulsante YouTube", type: string, options: { maxlength: 24 }, description: "Compare sul video, in basso a sinistra, e porta al canale indicato in «Impostazioni generali» → «Social (URL dei profili)» → «YouTube». Se vuoto, si usa il nome del canale preso dall'indirizzo (es. @softairmilano4590), o «YouTube» se l'indirizzo non contiene un nome con la @. Breve: sul telefono un testo più lungo di «@softairmilano4590» viene tagliato con «…». Se l'indirizzo YouTube manca, il pulsante non compare" }
+          - { name: youtubeLabel, label: "Testo del pulsante YouTube · max 24 caratteri", type: string, options: { maxlength: 24 }, description: "Compare sul video, in basso a sinistra, e porta al canale indicato in «Impostazioni generali» → «Social (URL dei profili)» → «YouTube». Se vuoto, si usa il nome del canale preso dall'indirizzo (es. @softairmilano4590), o «YouTube» se l'indirizzo non contiene un nome con la @. Breve: sul telefono un testo più lungo di «@softairmilano4590» viene tagliato con «…». Se l'indirizzo YouTube manca, il pulsante non compare" }
       - name: arena
         label: "L'arena"
         type: object
@@ -469,7 +469,7 @@ content:
             fields:
               - { name: label, label: Testo, type: string }
               - { name: href, label: Link, type: string }
-          - { name: hudTag, label: "Scritta tattica sulla foto (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «CQB · MAX 20 GIOCATORI · 12+». I numeri devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica sulla foto (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «CQB · MAX 20 GIOCATORI · 12+». I numeri devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
       - name: facts
         label: Dati chiave (sotto il titolo)
         type: object
@@ -511,7 +511,7 @@ content:
           - { name: poster, label: "Immagine poster (computer e tablet)", type: image, description: "Un fotogramma del video, nello stesso formato: si vede finché il video non parte. Se vuota, al suo posto c'è un riquadro scuro" }
           - { name: posterMobile, label: "Immagine poster (telefono)", type: image, description: "Un fotogramma del video per telefono, nello stesso formato. Serve solo se c'è il video per telefono; se vuota, si usa il poster per computer" }
           - { name: videoAlt, label: "Descrizione del video (accessibilità)", type: string, description: "Cosa si vede nel video, in una frase: la legge chi usa un lettore di schermo. Se vuota, si usa il titolo della sezione" }
-          - { name: youtubeLabel, label: "Testo del pulsante YouTube", type: string, options: { maxlength: 24 }, description: "Compare sul video, in basso a sinistra, e porta al canale indicato in «Impostazioni generali» → «Social (URL dei profili)» → «YouTube». Se vuoto, si usa il nome del canale preso dall'indirizzo (es. @softairmilano4590), o «YouTube» se l'indirizzo non contiene un nome con la @. Breve: sul telefono un testo più lungo di «@softairmilano4590» viene tagliato con «…». Se l'indirizzo YouTube manca, il pulsante non compare" }
+          - { name: youtubeLabel, label: "Testo del pulsante YouTube · max 24 caratteri", type: string, options: { maxlength: 24 }, description: "Compare sul video, in basso a sinistra, e porta al canale indicato in «Impostazioni generali» → «Social (URL dei profili)» → «YouTube». Se vuoto, si usa il nome del canale preso dall'indirizzo (es. @softairmilano4590), o «YouTube» se l'indirizzo non contiene un nome con la @. Breve: sul telefono un testo più lungo di «@softairmilano4590» viene tagliato con «…». Se l'indirizzo YouTube manca, il pulsante non compare" }
       - name: evening
         label: Come funziona (passo per passo)
         type: object
@@ -709,7 +709,7 @@ content:
             fields:
               - { name: label, label: Testo, type: string }
               - { name: href, label: Link, type: string }
-          - { name: hudTag, label: "Scritta tattica sulla foto (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «Ø 6 MM VS Ø 17 MM». I numeri sono quelli del confronto: se li cambi, aggiornala anche qui. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica sulla foto (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «Ø 6 MM VS Ø 17 MM». I numeri sono quelli del confronto: se li cambi, aggiornala anche qui. Se vuota non compare" }
       - name: intro
         label: In breve
         type: object
@@ -895,7 +895,7 @@ content:
             fields:
               - { name: label, label: Testo, type: string }
               - { name: href, label: Link, type: string, description: "Es. #calendario: porta al calendario di questa pagina. Se il calendario non compare, svuota questo bottone" }
-          - { name: hudTag, label: "Scritta tattica sulla foto (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «OGNI MER · 21:00 · 16+». I dati devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica sulla foto (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «OGNI MER · 21:00 · 16+». I dati devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
       - name: facts
         label: Dati chiave (sotto il titolo)
         description: "Da 2 a 4 dati brevi; ognuno si legge di seguito, es. «16+ anni». Il primo è il più importante (oggi la prova gratuita). Un dato senza valore o senza etichetta non compare"
@@ -910,8 +910,8 @@ content:
         type: object
         fields:
           - { name: open, label: Iscrizioni aperte, type: boolean, description: "Acceso: iscrizioni aperte. Spento: iscrizioni chiuse. Durante l'anno: acceso fino all'inizio del corso, poi spento per tutta la stagione: le iscrizioni non riaprono per la seconda parte" }
-          - { name: openText, label: "Testo con le iscrizioni aperte", type: string, options: { maxlength: 90 }, description: "Es. «Iscrizioni aperte: si parte il 7 ottobre». Breve: sul telefono va su due righe. Se vuoto, con le iscrizioni aperte non compare nulla" }
-          - { name: closedText, label: "Testo con le iscrizioni chiuse", type: string, options: { maxlength: 90 }, description: "Es. «Iscrizioni chiuse: non riaprono fino alla prossima stagione». Se vuoto, con le iscrizioni chiuse non compare nulla" }
+          - { name: openText, label: "Testo con le iscrizioni aperte · max 90 caratteri", type: string, options: { maxlength: 90 }, description: "Es. «Iscrizioni aperte: si parte il 7 ottobre». Breve: sul telefono va su due righe. Se vuoto, con le iscrizioni aperte non compare nulla" }
+          - { name: closedText, label: "Testo con le iscrizioni chiuse · max 90 caratteri", type: string, options: { maxlength: 90 }, description: "Es. «Iscrizioni chiuse: non riaprono fino alla prossima stagione». Se vuoto, con le iscrizioni chiuse non compare nulla" }
       - name: intro
         label: In breve
         type: object
@@ -1111,7 +1111,7 @@ content:
         fields:
           - { name: title, label: "Titolo della pagina", type: string, required: true, description: "Compare nella scheda del browser di chi apre un indirizzo che non esiste. La pagina 404 non compare mai su Google" }
           - { name: description, label: "Descrizione", type: text, description: "Compare solo se qualcuno condivide un link sbagliato. Se vuota si usa la descrizione predefinita di «Impostazioni generali»" }
-      - { name: hudTag, label: "Scritta tattica nella cornice (HUD)", type: string, options: { maxlength: 32 }, description: "Piccola, in alto a destra, solo su schermi larghi. Es. «SCANSIONE · NESSUN CONTATTO». Se vuota non compare" }
+      - { name: hudTag, label: "Scritta tattica nella cornice (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Piccola, in alto a destra, solo su schermi larghi. Es. «SCANSIONE · NESSUN CONTATTO». Se vuota non compare" }
       - { name: eyebrow, label: "Sopratitolo", type: string, description: "Es. «Errore 404»: dice a chi legge cosa è successo. Se vuoto non compare" }
       - { name: title, label: "Titolo principale (H1)", type: string, required: true }
       - { name: text, label: "Testo", type: text, description: "Una frase: la pagina non esiste o è stata spostata. Se vuoto non compare" }
@@ -1152,7 +1152,7 @@ content:
           - { name: eyebrow, label: Sopratitolo, type: string, description: "Es. «Arena indoor · Milano». Se vuoto non compare" }
           - { name: title, label: "Titolo principale (H1)", type: string, required: true, description: "Breve, es. «Contatti»: oltre le 14 lettere si stampa più piccolo" }
           - { name: subtitle, label: Sottotitolo (massimo 20 parole), type: text, description: "Se vuoto non compare" }
-          - { name: hudTag, label: "Scritta tattica nella cornice (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale). Se cambiano gli orari, controlla che dica ancora il vero. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica nella cornice (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale). Se cambiano gli orari, controlla che dica ancora il vero. Se vuota non compare" }
       - name: labels
         label: Didascalie dei contatti
         description: "Le parole piccole sopra ogni contatto dell'apertura. Una didascalia vuota non compare, il contatto sì. Un contatto vuoto in «Impostazioni generali» non compare affatto"
@@ -1243,7 +1243,7 @@ content:
           - { name: eyebrow, label: Sopratitolo, type: string, description: "Es. «Prima di giocare». Se vuoto non compare" }
           - { name: title, label: "Titolo principale (H1)", type: string, required: true, description: "Breve, es. «Modulistica»" }
           - { name: subtitle, label: Sottotitolo (massimo 20 parole), type: text, description: "Dice che il modulo è obbligatorio per tutti. Se vuoto non compare" }
-          - { name: hudTag, label: "Scritta tattica nella cornice (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «MODULI · ONLINE · PDF». Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica nella cornice (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «MODULI · ONLINE · PDF». Se vuota non compare" }
       - name: adults
         label: Scheda «Maggiorenni»
         description: "La scheda di sinistra: il modulo online. Compare solo se ha il titolo"
@@ -1327,7 +1327,7 @@ content:
             fields:
               - { name: label, label: Testo, type: string }
               - { name: href, label: Link, type: string, description: "Es. #come-funziona: porta a «Come si svolge». Se quella sezione non compare, svuota questo bottone" }
-          - { name: hudTag, label: "Scritta tattica sulla foto (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «TEAM BUILDING · MAX 40». Il numero deve essere quello dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica sulla foto (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «TEAM BUILDING · MAX 40». Il numero deve essere quello dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
       - name: facts
         label: Dati chiave (sotto il titolo)
         description: "Da 2 a 4 dati brevi; ognuno si legge di seguito, es. «40 persone al massimo». Un dato senza valore o senza etichetta non compare"
@@ -1519,7 +1519,7 @@ content:
             fields:
               - { name: label, label: Testo, type: string }
               - { name: href, label: Link, type: string, description: "Es. #come-funziona: porta a «Come si prenota». Se quella sezione non compare, svuota questo bottone" }
-          - { name: hudTag, label: "Scritta tattica sulla foto (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «COMPLEANNI · MAX 30 · 6+». I numeri devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica sulla foto (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «COMPLEANNI · MAX 30 · 6+». I numeri devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
       - name: facts
         label: Dati chiave (sotto il titolo)
         description: "Da 2 a 4 dati brevi; ognuno si legge di seguito, es. «30 giocatori al massimo». Un dato senza valore o senza etichetta non compare"
@@ -1689,7 +1689,7 @@ content:
             fields:
               - { name: label, label: Testo, type: string }
               - { name: href, label: Link, type: string, description: "Es. #come-funziona: porta a «Come si prenota». Se quella sezione non compare, svuota questo bottone" }
-          - { name: hudTag, label: "Scritta tattica sulla foto (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «ADDIO AL CELIBATO · MAX 30». I numeri devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica sulla foto (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra sulla foto (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «ADDIO AL CELIBATO · MAX 30». I numeri devono essere quelli dei Dati chiave: se li cambi, aggiornala anche qui. Se vuota non compare" }
       - name: facts
         label: Dati chiave (sotto il titolo)
         description: "Da 2 a 4 dati brevi; ognuno si legge di seguito, es. «30 giocatori al massimo». Un dato senza valore o senza etichetta non compare"
@@ -1842,18 +1842,18 @@ content:
             fields:
               - { name: label, label: Testo, type: string, description: "Es. «Acquista il voucher»" }
               - { name: href, label: Link, type: string, description: "Es. #scegli" }
-          - { name: ticketNote, label: "Scritta in fondo al disegno del voucher", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, es. «Valido 6 mesi · Data a scelta»: ogni parte separata da «·» va su una riga. Compare anche sul disegno in home. Se cambi la validità, aggiornala anche qui e nel testo della sezione «Voucher regalo» della home. Se vuota non compare" }
-          - { name: hudTag, label: "Scritta tattica nella cornice (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «VOUCHER · VALIDO 6 MESI». Se vuota non compare" }
+          - { name: ticketNote, label: "Scritta in fondo al disegno del voucher · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, es. «Valido 6 mesi · Data a scelta»: ogni parte separata da «·» va su una riga. Compare anche sul disegno in home. Se cambi la validità, aggiornala anche qui e nel testo della sezione «Voucher regalo» della home. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica nella cornice (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «VOUCHER · VALIDO 6 MESI». Se vuota non compare" }
       - name: promo
         label: Promozione (striscia in cima al sito)
         description: "Una striscia in cima a tutte le pagine, che resta in vista mentre si scorre, e un riquadro sopra le schede dei voucher e nella sezione «Voucher regalo» della home, con il nome della promozione, lo sconto, su cosa vale, il testo e il codice sconto da copiare. Il codice va creato prima in TicketingHub: chi compra lo inserisce nel carrello. Per una promozione nuova cambia nome, sconto, testo, codice e date"
         type: object
         fields:
           - { name: active, label: Promozione attiva, type: boolean, default: false, description: "Acceso: la promozione compare nei giorni scelti qui sotto (senza date, subito e finché non la spegni). Spento: non compare mai" }
-          - { name: name, label: "Nome della promozione", type: string, options: { maxlength: 30 }, description: "Breve, es. «Black Friday». Compare in evidenza all'inizio della striscia e dei riquadri" }
+          - { name: name, label: "Nome della promozione · max 30 caratteri", type: string, options: { maxlength: 30 }, description: "Breve, es. «Black Friday». Compare in evidenza all'inizio della striscia e dei riquadri" }
           - { name: discount, label: "Sconto (euro)", type: number, options: { min: 1, step: 1 }, description: "Solo il numero, es. 10: compare come «−10 €». Deve essere lo sconto del codice in TicketingHub. Se vuoto, non compare" }
-          - { name: scope, label: "Su cosa vale lo sconto", type: string, required: true, options: { maxlength: 45 }, description: "In minuscolo, si legge subito dopo lo sconto: «−10 € sul voucher con noleggio attrezzatura». Compare nella striscia su tutti gli schermi, così nessuno pensa che lo sconto valga su tutto. Se vale su tutti i voucher, scrivi «su tutti i voucher»" }
-          - { name: text, label: Testo, type: text, options: { maxlength: 140 }, description: "Una frase per i riquadri (pagina dei voucher e home), es. «Acquista il voucher per una partita con noleggio dell'attrezzatura, per te o da regalare, con 10 € di sconto.». Se lo sconto vale solo su un voucher, scrivi quale. Nella striscia non compare. Se vuoto non compare" }
+          - { name: scope, label: "Su cosa vale lo sconto · max 45 caratteri", type: string, required: true, options: { maxlength: 45 }, description: "In minuscolo, si legge subito dopo lo sconto: «−10 € sul voucher con noleggio attrezzatura». Compare nella striscia su tutti gli schermi, così nessuno pensa che lo sconto valga su tutto. Se vale su tutti i voucher, scrivi «su tutti i voucher»" }
+          - { name: text, label: "Testo · max 140 caratteri", type: text, options: { maxlength: 140 }, description: "Una frase per i riquadri (pagina dei voucher e home), es. «Acquista il voucher per una partita con noleggio dell'attrezzatura, per te o da regalare, con 10 € di sconto.». Se lo sconto vale solo su un voucher, scrivi quale. Nella striscia non compare. Se vuoto non compare" }
           - { name: code, label: Codice sconto, type: string, description: "Esattamente come in TicketingHub, es. BFSOFTAIRMILANO10: si copia con un tocco. Senza codice la promozione non compare" }
           - { name: codeHint, label: "Istruzioni per il codice", type: string, description: "Nei riquadri (pagina dei voucher e home), sotto la frase, es. «Copia il codice e inseriscilo nel carrello, al pagamento.»" }
           - { name: linkLabel, label: "Testo del link ai voucher", type: string, description: "Nella striscia, porta alle schede dei voucher, es. «Acquista il voucher». Se lo sconto vale su un voucher solo, non scrivere «Scegli il voucher»: farebbe pensare a tutti. Sul telefono e sul tablet è tutta la striscia a portarci. Se vuoto, lì la striscia mostra il codice al posto del link" }
@@ -1951,7 +1951,7 @@ content:
           - { name: eyebrow, label: Sopratitolo, type: string, description: "Es. «Guide e consigli». Se vuoto non compare" }
           - { name: title, label: "Titolo principale (H1)", type: string, required: true, description: "Breve, es. «Blog»" }
           - { name: subtitle, label: Sottotitolo (massimo 20 parole), type: text, description: "Di cosa parlano gli articoli. Se vuoto non compare" }
-          - { name: hudTag, label: "Scritta tattica nella cornice (HUD)", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «Guide · Regole · Attrezzatura». Compare anche in cima a ogni articolo. Se vuota non compare" }
+          - { name: hudTag, label: "Scritta tattica nella cornice (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «Guide · Regole · Attrezzatura». Compare anche in cima a ogni articolo. Se vuota non compare" }
       - name: featured
         label: Articolo in evidenza
         description: "L'articolo grande in cima al blog, prima dell'elenco. Resta lì finché non lo cambi, anche quando pubblichi articoli nuovi. Se vuoto, o se l'articolo scelto è spento, in evidenza va il più recente"
@@ -2012,9 +2012,10 @@ content:
         order: desc
     fields:
       - { name: published, label: "Articolo online (spento = bozza)", type: boolean, default: false, description: "Un articolo nuovo parte come bozza: accendilo quando è pronto e salva, e va online in un paio di minuti. Spento: l'articolo sparisce dall'elenco del blog e dagli articoli suggeriti, e chi apre il suo indirizzo vede la pagina «non trovata». Si riaccende quando vuoi. I link a questo articolo scritti nel testo di altri articoli diventano testo normale da soli. Vale per il sito pubblicato e per l'anteprima online" }
+      - { name: keyword, label: "Parola chiave principale · max 60 caratteri", type: string, options: { maxlength: 60 }, description: "Cosa scrive su Google chi deve trovare questo articolo: 2–4 parole, es. «connettori batterie softair». Sul sito non si vede: è la tua guida mentre scrivi. Usala, in modo naturale, nel titolo, nell'indirizzo, nel riassunto, nel primo paragrafo e in almeno un titolo H2. Ogni articolo ne abbia una diversa, così gli articoli non si fanno concorrenza su Google" }
       - { name: title, label: "Titolo dell'articolo (H1)", type: string, required: true, description: "Compare grande in cima all'articolo, nell'elenco del blog e su Google. Cambiarlo non cambia l'indirizzo dell'articolo, che è il campo qui sotto" }
-      - { name: slug, label: "Indirizzo dell'articolo", type: string, required: true, options: { maxlength: 80 }, description: "La parte finale dell'indirizzo: softairmilano.it/blog/… Poche parole in minuscolo separate da trattini, senza spazi né accenti, es. softair-sulla-neve (se scrivi spazi o maiuscole il sito le sistema da solo). Ogni articolo deve averne uno diverso. Con un articolo già online non cambiarlo: i link già condivisi e quelli su Google porterebbero alla pagina «non trovata»" }
-      - { name: description, label: "Riassunto (elenco del blog e Google)", type: text, required: true, options: { maxlength: 160 }, description: "Una o due frasi su cosa trova chi legge: compare sotto il titolo nell'elenco del blog, in apertura dell'articolo e come descrizione su Google. Massimo 160 caratteri" }
+      - { name: slug, label: "Indirizzo dell'articolo · max 80 caratteri", type: string, required: true, options: { maxlength: 80 }, description: "La parte finale dell'indirizzo: softairmilano.it/blog/… Poche parole in minuscolo separate da trattini, senza spazi né accenti, es. softair-sulla-neve (se scrivi spazi o maiuscole il sito le sistema da solo). Ogni articolo deve averne uno diverso. Con un articolo già online non cambiarlo: i link già condivisi e quelli su Google porterebbero alla pagina «non trovata»" }
+      - { name: description, label: "Riassunto (elenco del blog e Google) · max 160 caratteri", type: text, required: true, options: { maxlength: 160 }, description: "Una o due frasi su cosa trova chi legge: compare sotto il titolo nell'elenco del blog, in apertura dell'articolo e come descrizione su Google. Massimo 160 caratteri" }
       - { name: date, label: Data di pubblicazione, type: date, required: true, options: { format: yyyy-MM-dd }, description: "Compare sull'articolo; nell'elenco del blog in cima c'è il più recente. Per un articolo nuovo è già la data di oggi" }
       - { name: image, label: Immagine di copertina, type: image, description: "Orizzontale 16:9, almeno 1600 px di larghezza (JPG): compare in cima all'articolo, nell'elenco del blog e nelle anteprime sui social. Sul computer, in cima all'articolo, la foto si taglia anche sopra e sotto: tieni il soggetto nella fascia centrale. Se vuota, l'articolo compare senza foto e sui social si usa l'immagine predefinita di «Impostazioni generali»" }
       - { name: imageAlt, label: Testo alternativo della copertina, type: string, description: "Obbligatorio se c'è la copertina: una frase che dice cosa si vede, per chi non vede le immagini e per Google, es. «Pallini da softair bianchi sparsi su un tavolo di legno». Senza copertina lascialo vuoto" }
