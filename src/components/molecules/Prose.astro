@@ -76,6 +76,38 @@ const { class: className } = Astro.props;
     background: var(--color-surface-2);
   }
   .prose p:has(> img:only-child) { margin-block: clamp(1.75rem, 4vw, 2.5rem); }
+  /* A table (comparisons, prices): rows on hairlines, the header on a raised band, the first column
+     in the foreground as the row's name. Its frame (src/lib/markdown-pages.ts) scrolls sideways when
+     the table is wider than the screen; a table never squeezes its cells below a readable width. */
+  .prose__table {
+    margin: clamp(1.75rem, 4vw, 2.5rem) 0;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .prose__table:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .prose th,
+  .prose td {
+    min-width: 7.5rem;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose thead th {
+    background: var(--color-surface-2);
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .prose tbody tr + tr > * { border-top: 1px solid var(--color-border); }
+  .prose tbody td:first-child { font-weight: 500; color: var(--color-foreground); }
+
   /* Cookie and file names: the HUD's monospace on a raised chip. */
   .prose code {
     padding: 0.1em 0.4em;

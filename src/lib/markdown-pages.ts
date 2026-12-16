@@ -6,7 +6,9 @@
 //   writes beside it (scripts/ottimizza-immagini.mjs) when there is one;
 // - a link the client wrote to a page that is switched off (src/lib/pages.ts) keeps its words and
 //   loses the link, as the links in src/data do. The menu and footer are already pruned, so what is
-//   left here comes from the Markdown.
+//   left here comes from the Markdown;
+// - each table sits in a frame that scrolls sideways when the table is wider than the screen, so the
+//   page itself never does. The frame takes the keyboard focus, to scroll it with the arrows.
 
 import { existsSync } from 'node:fs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
@@ -41,6 +43,14 @@ async function sizeImages(html: string): Promise<string> {
 const unlinkOff = (html: string, off: Set<string>) =>
   off.size ? html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (all, attrs: string, inner: string) => (isOffHref(attr(attrs, 'href'), off) ? inner : all)) : html;
 
+// The frame is named after the table's first header cell, for who reaches it with a screen reader.
+const frameTables = (html: string) =>
+  html.replace(/<table\b[\s\S]*?<\/table>/g, (table) => {
+    const head = table.match(/<th\b[^>]*>([\s\S]*?)<\/th>/)?.[1].replace(/<[^>]+>/g, '').trim();
+    const label = head ? `Tabella: ${head}` : 'Tabella';
+    return `<div class="prose__table" role="region" tabindex="0" aria-label="${label.replace(/"/g, '&quot;')}">${table}</div>`;
+  });
+
 /** Finishes every built page under the given folders of dist/. */
 export async function finishMarkdownPages(dist: URL, folders: string[], off: Set<string>) {
   for (const folder of folders) {
@@ -50,7 +60,7 @@ export async function finishMarkdownPages(dist: URL, folders: string[], off: Set
       if (!entry.endsWith('.html')) continue;
       const file = new URL(entry, root);
       const html = await readFile(file, 'utf8');
-      const done = unlinkOff(await sizeImages(html), off);
+      const done = frameTables(unlinkOff(await sizeImages(html), off));
       if (done !== html) await writeFile(file, done);
     }
   }
