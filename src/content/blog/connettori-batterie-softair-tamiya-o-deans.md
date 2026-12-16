@@ -7,10 +7,10 @@ description: >-
   Connettori batterie softair: differenze tra Tamiya e Deans (T-Plug), vantaggi,
   compatibilità e consigli per scegliere quello giusto per la tua replica.
 date: 2026-12-16
-image: /uploads/batterie-softair-senza-scritte-superiori.webp
+image: /uploads/connettori-batterie-softair-tamiya-deans.jpg
 imageAlt: >-
-  Due batterie LiPo da softair nere e blu, da 7,4 V e 11,1 V: una con connettore
-  bianco tipo Tamiya, l'altra con connettore nero
+  Due batterie da softair nere su un bancale di legno: una con connettore Tamiya
+  bianco, l'altra con connettore Deans (T-Plug) rosso
 ---
 I **connettori delle batterie softair** passano spesso in secondo piano, soprattutto per chi si avvicina per la prima volta a questo mondo. Eppure la scelta della batteria non dipende soltanto dalla tensione, dalla capacità o dalle dimensioni: è attraverso questo piccolo componente che la batteria trasferisce l’energia elettrica alla replica, alimentandone il motore e il sistema di sparo.
 
