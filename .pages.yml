@@ -1844,10 +1844,14 @@ content:
               - { name: href, label: Link, type: string, description: "Es. #scegli" }
           - { name: ticketNote, label: "Scritta in fondo al disegno del voucher · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, es. «Valido 6 mesi · Data a scelta»: ogni parte separata da «·» va su una riga. Compare anche sul disegno in home. Se cambi la validità, aggiornala anche qui e nel testo della sezione «Voucher regalo» della home. Se vuota non compare" }
           - { name: hudTag, label: "Scritta tattica nella cornice (HUD) · max 32 caratteri", type: string, options: { maxlength: 32 }, description: "Breve, in maiuscolo da sola, in alto a destra (non compare sotto i 641 px di larghezza, cioè sui telefoni in verticale), es. «VOUCHER · VALIDO 6 MESI». Se vuota non compare" }
-      - name: promo
-        label: Promozione (striscia in cima al sito)
-        description: "Una striscia in cima a tutte le pagine, che resta in vista mentre si scorre, e un riquadro sopra le schede dei voucher e nella sezione «Voucher regalo» della home, con il nome della promozione, lo sconto, su cosa vale, il testo e il codice sconto da copiare. Il codice va creato prima in TicketingHub: chi compra lo inserisce nel carrello. Per una promozione nuova cambia nome, sconto, testo, codice e date"
+      - name: promos
+        label: Promozioni (striscia in cima al sito)
+        description: "Ogni promozione è una striscia in cima a tutte le pagine, che resta in vista mentre si scorre, e un riquadro sopra le schede dei voucher e nella sezione «Voucher regalo» della home, con il nome, lo sconto, su cosa vale, il testo e il codice sconto da copiare. Il codice va creato prima in TicketingHub: chi compra lo inserisce nel carrello. Tienile tutte qui (Black Friday, Natale, Pasqua…) e accendi quella che ti serve: ne compare una sola alla volta, la prima accesa dell'elenco nei suoi giorni. Per riusarne una l'anno dopo aggiorna codice e date, o svuota le date. Per una nuova premi «Add» e compila i campi"
         type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
         fields:
           - { name: active, label: Promozione attiva, type: boolean, default: false, description: "Acceso: la promozione compare nei giorni scelti qui sotto (senza date, subito e finché non la spegni). Spento: non compare mai" }
           - { name: name, label: "Nome della promozione · max 30 caratteri", type: string, options: { maxlength: 30 }, description: "Breve, es. «Black Friday». Compare in evidenza all'inizio della striscia e dei riquadri" }
