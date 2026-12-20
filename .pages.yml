@@ -1883,9 +1883,9 @@ content:
               - { name: failText, label: Messaggio se l'acquisto online non si carica, type: text, required: true, description: "Compare sotto le schede se TicketingHub non risponde (connessione assente, servizio bloccato dal browser), es. «L'acquisto online non si è caricato: chiamaci o scrivici, i contatti sono in fondo alla pagina.». Obbligatorio: senza, chi preme un bottone che non si apre non riceve nessuna spiegazione" }
           - name: items
             label: Schede
-            description: "Meglio due: stanno una accanto all'altra. L'ordine della lista è quello della pagina. Una scheda senza nome o senza prezzo non compare"
+            description: "Quanti voucher vuoi (uno per attività, combo…), ognuno con il suo «ID widget TicketingHub» per l'acquisto. Stanno in righe che vanno a capo: 4 per riga sugli schermi grandi, 3 sul computer, 2 sul tablet, uno sotto l'altro sul telefono. Un'ultima riga più corta lascia spazio vuoto. Nomi brevi: con 4 per riga le schede sono strette. L'ordine della lista è quello della pagina. Una scheda senza nome o senza prezzo non compare"
             type: object
-            list: { max: 3 }
+            list: true
             fields:
               - { name: title, label: Nome del voucher, type: string, description: "Es. «Con noleggio attrezzatura». Nome e prezzo compaiono anche in home, nella sezione «Voucher regalo»" }
               - { name: audience, label: Per chi è, type: string, description: "Una frase sotto il nome, es. «Per chi ha già il fucile: nessuna attrezzatura fornita». Se vuota non compare" }

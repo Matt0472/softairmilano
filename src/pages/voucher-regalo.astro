@@ -57,6 +57,9 @@ const cards = (types?.items ?? [])
     included: (c.included ?? []).filter(has),
     buy: has(c.buyLabel) && has(c.widgetId) ? { label: c.buyLabel.trim(), config: JSON.stringify({ widgetId: c.widgetId.trim() }) } : undefined,
   }));
+// As many vouchers as the client sells, in rows: two a row on tablets, three on computers, four on
+// wide screens, never more columns than cards. A short last row leaves its space empty.
+const cols = `--cols-md: ${Math.min(cards.length, 2)}; --cols-lg: ${Math.min(cards.length, 3)}; --cols-xl: ${Math.min(cards.length, 4)}`;
 const hasTypes = has(types?.title) && cards.length > 0;
 const buy = types?.buy;
 const sells = cards.some((c) => c.buy);
@@ -148,7 +151,7 @@ const jsonLd = [breadcrumbLd(crumbs, Astro.site), ...(faqData ? [faqData] : [])]
           </p>
         )}
 
-        <div class="vtypes__list" style={`--n: ${cards.length}`}>
+        <div class="vtypes__list" style={cols}>
           {cards.map((c, i) => (
             <article class="vcard" aria-labelledby={`vcard-${i}-title`} data-reveal style={`--i: ${i + 1}`}>
               <div class="vcard__top">
@@ -435,6 +438,8 @@ const jsonLd = [breadcrumbLd(crumbs, Astro.site), ...(faqData ? [faqData] : [])]
     font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem);
     letter-spacing: 0.01em;
     text-wrap: balance;
+    /* A name longer than a narrow card (four a row) breaks rather than spill out of it. */
+    overflow-wrap: break-word;
   }
   .vcard__for {
     margin: 0.55rem 0 0;
@@ -584,25 +589,31 @@ const jsonLd = [breadcrumbLd(crumbs, Astro.site), ...(faqData ? [faqData] : [])]
   .vtypes:not([data-buy='on']) .vcard__buy,
   .vtypes:not([data-buy='on']) .vpay { display: none; }
 
-  /* Side by side from tablets: one shared row per part (top, list, note, button), so the
-     perforations line up and the notes and the buttons sit on the same foot line. */
+  /* Side by side from tablets, in rows (cols above): within a row, one shared track per part (top,
+     list, note, button), so the perforations line up and the notes and the buttons sit on the same
+     foot line. The rows of cards keep their gap; the parts of a card sit tight. */
   @media (min-width: 768px) {
     .vtypes__list {
-      grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
-      grid-template-rows: repeat(4, auto);
-      row-gap: 0;
+      grid-template-columns: repeat(var(--cols-md, 2), minmax(0, 1fr));
     }
     @supports (grid-template-rows: subgrid) {
       .vcard {
         display: grid;
         grid-row: span 4;
         grid-template-rows: subgrid;
+        row-gap: 0;
       }
       .vcard__top { grid-row: 1; }
       .vcard__body { grid-row: 2; align-self: start; }
       .vcard__note { grid-row: 3; align-self: end; }
       .vcard__buy { grid-row: 4; }
     }
+  }
+  @media (min-width: 1024px) {
+    .vtypes__list { grid-template-columns: repeat(var(--cols-lg, 3), minmax(0, 1fr)); }
+  }
+  @media (min-width: 1440px) {
+    .vtypes__list { grid-template-columns: repeat(var(--cols-xl, 4), minmax(0, 1fr)); }
   }
 
   /* --- The step before choosing: activating the online purchase --- */
