@@ -87,7 +87,8 @@
         "included": [
           "Una sessione di tiro dinamico, giorno e ora a scelta (lun-ven)"
         ],
-        "buyLabel": "Tiro Dinamico"
+        "buyLabel": "Tiro Dinamico",
+        "widgetId": "60c4d67e-f0c4-413d-a67b-f0b7cdd7b6e0"
       }
     ]
   },
