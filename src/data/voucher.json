@@ -2,12 +2,9 @@
   "published": true,
   "seo": {
     "title": "Voucher regalo softair a Milano | SoftAir Milano",
-    "description": "Regala una partita di softair a Milano: voucher con noleggio attrezzatura a 35 € o per chi ha già il fucile a 15 € a giocatore. Valido 6 mesi.",
-    "image": "",
-    "imageAlt": ""
+    "description": "Regala una partita di softair a Milano: voucher con noleggio attrezzatura a 35 € o per chi ha già il fucile a 15 € a giocatore. Valido 6 mesi."
   },
   "hero": {
-    "hudTag": "VOUCHER · VALIDO 6 MESI",
     "eyebrow": "Idea regalo",
     "title": "Voucher regalo",
     "subtitle": "Regala un'esperienza di gioco ai tuoi amici e familiari: scelgono loro il giorno e l'ora, entro 6 mesi.",
@@ -15,7 +12,8 @@
       "label": "Acquista il voucher",
       "href": "#scegli"
     },
-    "ticketNote": "Valido 6 mesi · Data a scelta"
+    "ticketNote": "Valido 6 mesi · Data a scelta",
+    "hudTag": "VOUCHER · VALIDO 6 MESI"
   },
   "promos": [
     {
@@ -78,33 +76,37 @@
         "included": [
           "Una sessione di gioco, giorno e ora a scelta"
         ],
-        "note": "",
         "buyLabel": "Partita con la tua attrezzatura",
         "widgetId": "286cd2af-452c-437d-8ca6-eeea5c941453"
+      },
+      {
+        "title": "Tiro Dinamico",
+        "audience": "Per chi ha l'attrezzatura e per chi deve noleggiare",
+        "price": "20",
+        "unit": "€ a giocatore",
+        "included": [
+          "Una sessione di tiro dinamico, giorno e ora a scelta (lun-ven)"
+        ],
+        "buyLabel": "Tiro Dinamico"
       }
     ]
   },
   "steps": {
     "title": "Come funziona",
-    "text": "",
     "items": [
       {
-        "time": "",
         "title": "Lo acquisti",
         "text": "Scegli il voucher e per quanti giocatori."
       },
       {
-        "time": "",
         "title": "Lo regali",
         "text": "Ad amici e familiari: a una persona o a tutto il gruppo."
       },
       {
-        "time": "",
         "title": "Scelgono la data",
         "text": "Chi lo riceve prenota il giorno e l'ora che preferisce, entro 6 mesi dall'acquisto."
       },
       {
-        "time": "",
         "title": "Si gioca",
         "text": "In arena, con il voucher stampato e il modulo di partecipazione compilato."
       }
